@@ -1,7 +1,5 @@
 # java-lotto-precourse
 
-# java-lotto-precourse
-
 ## 📖 프로젝트 소개
 간단한 로또 발매기를 구현하는 콘솔 기반 프로그램입니다.  
 사용자가 입력한 금액만큼 로또를 구매하고, 추첨 결과에 따라 당첨 내역과 수익률을 계산합니다.
@@ -42,47 +40,46 @@
 
 ---
 
-## 🧱 패키지 구조
+🧱 패키지 구조
+- src
+    - main
+        - java
+            - lotto
+                - Application.java           // 프로그램 실행 시작점
+                - domain
+                    - Lotto.java             // 로또 1장의 번호 관리 및 검증
+                    - LottoGenerator.java    // 랜덤 로또 생성
+                    - WinningLotto.java      // 당첨 번호 + 보너스 번호 관리
+                    - LottoRank.java         // 등수 및 상금 정의 (Enum)
+                    - LottoResult.java       // 결과 집계 및 수익률 계산
+                - view
+                    - InputView.java         // 사용자 입력 처리
+                    - OutputView.java        // 결과 출력 처리
+                - controller
+                    - LottoController.java   // 전체 로직 제어 (흐름 관리)
 
-src
-└── main
-└── java
-└── lotto
-├── Application.java // 프로그램 실행 시작점
-├── domain
-│ ├── Lotto.java // 로또 1장의 번호 관리 및 검증
-│ ├── LottoGenerator.java // 랜덤 로또 생성
-│ ├── LottoStore.java // 구입 금액만큼 로또 생성/보관
-│ ├── WinningLotto.java // 당첨 번호 + 보너스 번호 관리
-│ ├── LottoRank.java // 등수 및 상금 정의 (Enum)
-│ └── LottoResult.java // 결과 집계 및 수익률 계산
-├── view
-│ ├── InputView.java // 사용자 입력 처리
-│ └── OutputView.java // 결과 출력 처리
-└── controller
-└── LottoController.java // 전체 로직 제어 (흐름 관리)
 
 ---
 
 ## 🚀 실행 예시
-구입금액을 입력해 주세요.
+구입금액을 입력해 주세요.  
 8000
 
-8개를 구매했습니다.
+8개를 구매했습니다.  
 [8, 21, 23, 41, 42, 43]
 [3, 5, 11, 16, 32, 38]
 ...
 
-당첨 번호를 입력해 주세요.
+당첨 번호를 입력해 주세요.  
 1,2,3,4,5,6
 
-보너스 번호를 입력해 주세요.
+보너스 번호를 입력해 주세요.  
 7
 
-당첨 통계
-3개 일치 (5,000원) - 1개
-4개 일치 (50,000원) - 0개
-5개 일치 (1,500,000원) - 0개
-5개 일치, 보너스 볼 일치 (30,000,000원) - 0개
-6개 일치 (2,000,000,000원) - 0개
-총 수익률은 62.5%입니다.
+당첨 통계  
+3개 일치 (5,000원) - 1개  
+4개 일치 (50,000원) - 0개  
+5개 일치 (1,500,000원) - 0개  
+5개 일치, 보너스 볼 일치 (30,000,000원) - 0개  
+6개 일치 (2,000,000,000원) - 0개  
+총 수익률은 62.5%입니다.  
