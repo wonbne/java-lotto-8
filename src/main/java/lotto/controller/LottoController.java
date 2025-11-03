@@ -15,8 +15,7 @@ public class LottoController {
     private final OutputView outputView = new OutputView();
 
     public void run() {
-        System.out.println("구입금액을 입력해 주세요.");
-        int amount = inputView.readPurchaseAmount();
+        int amount = readPurchaseAmount();  // 예외 처리 반복
 
         List<Lotto> purchasedLottos = new ArrayList<>();
         for (int i = 0; i < amount / 1000; i++) {
@@ -25,13 +24,7 @@ public class LottoController {
 
         outputView.printPurchasedLottos(purchasedLottos);
 
-        System.out.println("\n당첨 번호를 입력해 주세요.");
-        List<Integer> winningNumbers = inputView.readWinningNumbers();
-
-        System.out.println("\n보너스 번호를 입력해 주세요.");
-        int bonusNumber = inputView.readBonusNumber();
-
-        WinningLotto winningLotto = new WinningLotto(winningNumbers, bonusNumber);
+        WinningLotto winningLotto = readWinningLotto();  // 예외 처리 반복
 
         LottoResult lottoResult = new LottoResult();
         for (Lotto lotto : purchasedLottos) {
@@ -39,5 +32,32 @@ public class LottoController {
         }
 
         outputView.printResult(lottoResult.getResultMap(), lottoResult.calculateYield(amount));
+    }
+
+    private int readPurchaseAmount() {
+        while (true) {
+            try {
+                System.out.println("구입금액을 입력해 주세요.");
+                return inputView.readPurchaseAmount();
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
+        }
+    }
+
+    private WinningLotto readWinningLotto() {
+        while (true) {
+            try {
+                System.out.println("\n당첨 번호를 입력해 주세요.");
+                List<Integer> winningNumbers = inputView.readWinningNumbers();
+
+                System.out.println("\n보너스 번호를 입력해 주세요.");
+                int bonusNumber = inputView.readBonusNumber();
+
+                return new WinningLotto(winningNumbers, bonusNumber);
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
+        }
     }
 }
